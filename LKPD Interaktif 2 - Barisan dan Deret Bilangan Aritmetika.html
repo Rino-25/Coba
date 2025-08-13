@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Interaktif: Barisan dan Deret Aritmetika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #4f46e5;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+        input[type="text"], input[type="number"] {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 200px;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700">LKPD Interaktif: Barisan dan Deret Aritmetika</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Matematika SMA - Kelas 11</p>
+        </header>
+
+        <!-- Tujuan Pembelajaran -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">Tujuan Pembelajaran</h2>
+            <ul class="list-disc list-inside space-y-2">
+                <li>Menentukan rumus suku ke-n ($U_n$) dan jumlah n suku pertama ($S_n$) dari suatu barisan aritmetika.</li>
+                <li>Menentukan suku tengah ($U_t$) dan sisipan dalam barisan aritmetika.</li>
+                <li>Memecahkan masalah kontekstual yang berkaitan dengan barisan dan deret aritmetika.</li>
+            </ul>
+        </section>
+
+        <!-- Materi Pembelajaran -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">Materi Pokok: Barisan & Deret Aritmetika</h2>
+            <p class="mb-4">
+                <strong>Barisan Aritmetika</strong> adalah barisan bilangan yang tiap sukunya diperoleh dari suku sebelumnya dengan cara menambah atau mengurangi dengan suatu bilangan tetap yang disebut <strong>beda (b)</strong>.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Rumus Suku ke-n -->
+                <div class="p-4 bg-indigo-50 rounded-lg">
+                    <h3 class="font-bold text-lg text-indigo-800">Suku ke-n ($U_n$)</h3>
+                    <p class="mb-2">Untuk mencari nilai suku pada urutan tertentu.</p>
+                    <div class="mt-2 p-3 bg-indigo-100 border border-indigo-200 rounded-md text-center">
+                        <p class="text-xl">$U_n = a + (n-1)b$</p>
+                    </div>
+                </div>
+                <!-- Rumus Suku Tengah -->
+                <div class="p-4 bg-teal-50 rounded-lg">
+                    <h3 class="font-bold text-lg text-teal-800">Suku Tengah ($U_t$)</h3>
+                    <p class="mb-2">Hanya ada jika jumlah suku (n) ganjil.</p>
+                    <div class="mt-2 p-3 bg-teal-100 border border-teal-200 rounded-md text-center">
+                        <p class="text-xl">$U_t = \frac{a + U_n}{2}$</p>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-6 mb-4">
+                <strong>Deret Aritmetika</strong> adalah penjumlahan suku-suku dari suatu barisan aritmetika. Penjumlahan dari n suku pertama dilambangkan dengan $S_n$.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Rumus Jumlah n Suku Pertama (1) -->
+                <div class="p-4 bg-amber-50 rounded-lg">
+                    <h3 class="font-bold text-lg text-amber-800">Jumlah n Suku ($S_n$) - Opsi 1</h3>
+                    <p class="mb-2">Digunakan jika suku pertama (a) dan suku terakhir ($U_n$) diketahui.</p>
+                    <div class="mt-2 p-3 bg-amber-100 border border-amber-200 rounded-md text-center">
+                        <p class="text-xl">$S_n = \frac{n}{2}(a + U_n)$</p>
+                    </div>
+                </div>
+                <!-- Rumus Jumlah n Suku Pertama (2) -->
+                <div class="p-4 bg-rose-50 rounded-lg">
+                    <h3 class="font-bold text-lg text-rose-800">Jumlah n Suku ($S_n$) - Opsi 2</h3>
+                    <p class="mb-2">Digunakan jika suku pertama (a) dan beda (b) diketahui.</p>
+                    <div class="mt-2 p-3 bg-rose-100 border border-rose-200 rounded-md text-center">
+                        <p class="text-xl">$S_n = \frac{n}{2}(2a + (n-1)b)$</p>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-6 mb-4">
+                <strong>Sisipan pada Barisan Aritmetika</strong> adalah menyisipkan sejumlah bilangan di antara dua suku yang sudah ada sehingga membentuk barisan aritmetika baru.
+            </p>
+            <div class="grid grid-cols-1">
+                <!-- Rumus Beda Baru (Sisipan) -->
+                <div class="p-4 bg-cyan-50 rounded-lg">
+                    <h3 class="font-bold text-lg text-cyan-800">Beda Baru (b') setelah Sisipan</h3>
+                    <p class="mb-2">Jika di antara bilangan x dan y disisipkan k buah bilangan, beda baru (b') dari barisan yang terbentuk adalah:</p>
+                    <div class="mt-2 p-3 bg-cyan-100 border border-cyan-200 rounded-md text-center">
+                        <p class="text-xl">$b' = \frac{y - x}{k + 1}$</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contoh Soal dan Pembahasan -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">Contoh Soal dan Pembahasan</h2>
+
+            <!-- Contoh Soal 1 -->
+            <div class="mb-4 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold">Contoh 1: Menentukan Suku ke-n</p>
+                <p>Tentukan suku ke-15 dari barisan aritmetika 2, 6, 10, 14, ...</p>
+                <details class="mt-2">
+                    <summary class="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-800">Lihat Pembahasan</summary>
+                    <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                        <p><strong>Diketahui:</strong><br>Suku pertama (a) = 2<br>Beda (b) = 6 - 2 = 4<br>n = 15</p>
+                        <p class="mt-2"><strong>Jawaban:</strong><br> $U_n = a + (n-1)b$ <br> $U_{15} = 2 + (15-1)4$ <br> $U_{15} = 2 + (14)4$ <br> $U_{15} = 2 + 56 = 58$ <br>Jadi, suku ke-15 adalah <strong>58</strong>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Contoh Soal 2 -->
+            <div class="mb-4 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold">Contoh 2: Menghitung Jumlah n Suku Pertama</p>
+                <p>Hitunglah jumlah 20 suku pertama dari deret 5 + 8 + 11 + ...</p>
+                <details class="mt-2">
+                    <summary class="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-800">Lihat Pembahasan</summary>
+                    <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                        <p><strong>Diketahui:</strong><br>Suku pertama (a) = 5<br>Beda (b) = 8 - 5 = 3<br>n = 20</p>
+                        <p class="mt-2"><strong>Jawaban:</strong><br> $S_n = \frac{n}{2}(2a + (n-1)b)$ <br> $S_{20} = \frac{20}{2}(2(5) + (20-1)3)$ <br> $S_{20} = 10(10 + (19)3)$ <br> $S_{20} = 10(10 + 57) = 10(67) = 670$ <br>Jadi, jumlah 20 suku pertama adalah <strong>670</strong>.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Contoh Soal 3 -->
+            <div class="mb-4 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold">Contoh 3: Menentukan Suku Jika Dua Suku Diketahui</p>
+                <p>Dari suatu barisan aritmetika, diketahui suku ke-5 adalah 22 dan suku ke-12 adalah 57. Tentukan suku ke-10!</p>
+                <details class="mt-2">
+                    <summary class="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-800">Lihat Pembahasan</summary>
+                    <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                        <p><strong>Langkah 1: Buat persamaan</strong><br> $U_{12} \Rightarrow a + 11b = 57$ <br> $U_5 \Rightarrow a + 4b = 22$ </p>
+                        <p class="mt-2"><strong>Langkah 2: Eliminasi untuk mencari beda (b)</strong><br> $(a + 11b) - (a + 4b) = 57 - 22$ <br> $7b = 35 \Rightarrow b = 5$ </p>
+                        <p class="mt-2"><strong>Langkah 3: Substitusi untuk mencari suku pertama (a)</strong><br> $a + 4(5) = 22 \Rightarrow a + 20 = 22 \Rightarrow a = 2$ </p>
+                        <p class="mt-2"><strong>Langkah 4: Hitung suku ke-10</strong><br> $U_{10} = a + (10-1)b = 2 + 9(5) = 2 + 45 = 47$ <br>Jadi, suku ke-10 adalah <strong>47</strong>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Contoh Soal 4 -->
+            <div class="mb-4 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold">Contoh 4: Soal Kontekstual</p>
+                <p>Dalam sebuah aula, terdapat 12 baris kursi. Baris pertama berisi 10 kursi, baris kedua 14 kursi, dan seterusnya dengan penambahan tetap. Berapa total kursi di aula tersebut?</p>
+                <details class="mt-2">
+                    <summary class="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-800">Lihat Pembahasan</summary>
+                    <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                        <p><strong>Diketahui:</strong><br>Barisan ini membentuk deret aritmetika.<br>Suku pertama (a) = 10<br>Beda (b) = 14 - 10 = 4<br>Jumlah baris (n) = 12</p>
+                        <p class="mt-2"><strong>Jawaban (Mencari $S_{12}$):</strong><br> $S_n = \frac{n}{2}(2a + (n-1)b)$ <br> $S_{12} = \frac{12}{2}(2(10) + (12-1)4)$ <br> $S_{12} = 6(20 + (11)4)$ <br> $S_{12} = 6(20 + 44) = 6(64) = 384$ <br>Jadi, total kursi di aula adalah <strong>384</strong> buah.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Contoh Soal 5 -->
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold">Contoh 5: Sisipan</p>
+                <p>Di antara bilangan 5 dan 35 disisipkan 9 buah bilangan. Tentukan beda baru dari barisan aritmetika yang terbentuk!</p>
+                <details class="mt-2">
+                    <summary class="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-800">Lihat Pembahasan</summary>
+                    <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                        <p><strong>Diketahui:</strong><br>Bilangan pertama (x) = 5<br>Bilangan kedua (y) = 35<br>Banyak sisipan (k) = 9</p>
+                        <p class="mt-2"><strong>Jawaban:</strong><br> $b' = \frac{y - x}{k + 1}$ <br> $b' = \frac{35 - 5}{9 + 1}$ <br> $b' = \frac{30}{10} = 3$ <br>Jadi, beda baru dari barisan tersebut adalah <strong>3</strong>.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Latihan Interaktif -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">Latihan Mandiri</h2>
+            
+            <!-- Soal 1 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">1. Diketahui barisan aritmetika: -2, 1, 4, 7, ... Tentukan suku ke-20 ($U_{20}$)!</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans1" placeholder="Jawaban Anda">
+                    <button class="btn btn-primary" onclick="checkActivity1()">Cek</button>
+                </div>
+                <p id="feed1" class="mt-2 font-semibold"></p>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">2. Hitunglah jumlah 15 suku pertama ($S_{15}$) dari deret aritmetika 3 + 7 + 11 + 15 + ...!</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans2" placeholder="Jawaban Anda">
+                    <button class="btn btn-primary" onclick="checkActivity2()">Cek</button>
+                </div>
+                <p id="feed2" class="mt-2 font-semibold"></p>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">3. Suku ke-4 suatu barisan aritmetika adalah 17 dan suku ke-9 adalah 37. Tentukan suku ke-41 ($U_{41}$)!</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans3" placeholder="Jawaban Anda">
+                    <button class="btn btn-primary" onclick="checkActivity3()">Cek</button>
+                </div>
+                <p id="feed3" class="mt-2 font-semibold"></p>
+            </div>
+            
+            <!-- Soal 4 (Kontekstual) -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">4. Seorang pegawai menerima gaji tahun pertama sebesar Rp3.000.000,00. Setiap tahun gajinya naik sebesar Rp500.000,00. Berapakah total pendapatan pegawai tersebut selama 10 tahun pertama?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans4" placeholder="Total pendapatan (angka saja)">
+                    <button class="btn btn-primary" onclick="checkActivity4()">Cek</button>
+                </div>
+                <p id="feed4" class="mt-2 font-semibold"></p>
+            </div>
+            
+            <!-- Soal 5 (Sisipan) -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg bg-indigo-50">
+                <p class="font-semibold mb-2 text-indigo-800">5. Di antara bilangan 4 dan 28 disisipkan 5 bilangan sehingga membentuk barisan aritmetika. Tentukan beda dari barisan yang terbentuk!</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans5" placeholder="Jawaban Anda">
+                    <button class="btn btn-primary" onclick="checkActivity5()">Cek</button>
+                </div>
+                <p id="feed5" class="mt-2 font-semibold"></p>
+            </div>
+
+        </section>
+
+        <!-- Refleksi Pembelajaran -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-4">Refleksi Akhir</h2>
+            <p class="mb-4 text-center">Anda telah menyelesaikan latihan. Sekarang, luangkan waktu untuk merefleksikan pembelajaran Anda dengan menekan tombol di bawah.</p>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" onclick="openReflectionForm()">Buka Lembar Refleksi</button>
+                <p class="text-xs mt-2 text-gray-500">Anda akan diarahkan ke Google Form di tab baru.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-gray-500">
+            <p>LKPD Interaktif &copy; 2024. Semangat Belajar!</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script>
+        function showFeedback(elementId, message, isCorrect) {
+            const feedbackEl = document.getElementById(elementId);
+            feedbackEl.textContent = message;
+            feedbackEl.className = isCorrect ? 'mt-2 font-semibold text-green-600' : 'mt-2 font-semibold text-red-600';
+        }
+
+        function checkActivity1() {
+            const ans = document.getElementById('ans1').value;
+            if (ans === '55') {
+                showFeedback('feed1', 'Tepat! U₂₀ = -2 + (19 * 3) = 55.', true);
+            } else {
+                showFeedback('feed1', 'Belum tepat. Gunakan rumus Uₙ = a + (n-1)b. Di sini a=-2, b=3, n=20.', false);
+            }
+        }
+
+        function checkActivity2() {
+            const ans = document.getElementById('ans2').value;
+            if (ans === '465') {
+                showFeedback('feed2', 'Benar! S₁₅ = 15/2 * (2*3 + 14*4) = 465.', true);
+            } else {
+                showFeedback('feed2', 'Kurang tepat. Gunakan rumus Sₙ = n/2 * (2a + (n-1)b).', false);
+            }
+        }
+        
+        function checkActivity3() {
+            const ans = document.getElementById('ans3').value;
+            if (ans === '165') {
+                showFeedback('feed3', 'Luar biasa! Dengan eliminasi, didapat b=4 dan a=5. Maka U₄₁ = 5 + 40*4 = 165.', true);
+            } else {
+                showFeedback('feed3', 'Coba lagi. Cari nilai a dan b terlebih dahulu dengan metode eliminasi/substitusi.', false);
+            }
+        }
+
+        function checkActivity4() {
+            const ans = document.getElementById('ans4').value;
+            if (ans === '52500000') {
+                showFeedback('feed4', 'Sangat Tepat! Ini adalah soal deret. S₁₀ = 10/2 * (2*3jt + 9*500rb) = 52.500.000.', true);
+            } else {
+                showFeedback('feed4', 'Periksa kembali hitungan Anda. Ini adalah masalah mencari jumlah (Sₙ), bukan suku ke-n.', false);
+            }
+        }
+
+        function checkActivity5() {
+            const ans = document.getElementById('ans5').value;
+            if (ans === '4') {
+                showFeedback('feed5', 'Tepat sekali! Beda baru (b\') = (28 - 4) / (5 + 1) = 24 / 6 = 4.', true);
+            } else {
+                showFeedback('feed5', 'Belum tepat. Ingat rumus beda baru untuk sisipan: b\' = (y - x) / (k + 1).', false);
+            }
+        }
+
+        function openReflectionForm() {
+            const googleFormLink = 'https://forms.gle/fhca73PnXUDXcgEa6';
+            window.open(googleFormLink, '_blank');
+        }
+    </script>
+
+</body>
+</html>

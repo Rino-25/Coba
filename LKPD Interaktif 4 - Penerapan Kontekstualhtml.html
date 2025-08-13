@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD: Aplikasi Barisan dan Deret</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        input[type="text"], input[type="number"] {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 200px;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-700">LKPD: Aplikasi Barisan dan Deret</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Penyelesaian Masalah Kontekstual</p>
+        </header>
+
+        <!-- Soal Latihan (dengan pembahasan) -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-blue-600 border-b-2 border-blue-200 pb-2 mb-4">Soal Latihan</h2>
+            <p class="mb-4">Pelajari soal-soal berikut beserta pembahasannya untuk memahami penerapan konsep barisan dan deret.</p>
+
+            <div class="space-y-4">
+                <!-- Soal 1 -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">1. Gaji Karyawan</p>
+                    <p>Seorang karyawan mendapat gaji awal Rp4.000.000,00 per bulan. Jika setiap tahun gajinya naik sebesar Rp250.000,00, berapakah gaji karyawan tersebut pada tahun ke-10?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Masalah ini adalah **barisan aritmetika** karena ada kenaikan tetap setiap tahun.</p>
+                            <p><strong>Diketahui:</strong> a = 4.000.000, b = 250.000, n = 10.</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> $U_{10} = a + (10-1)b = 4.000.000 + 9(250.000) = 4.000.000 + 2.250.000 = 6.250.000$.<br>Jadi, gajinya pada tahun ke-10 adalah <strong>Rp6.250.000,00</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">2. Pertumbuhan Populasi</p>
+                    <p>Sebuah koloni bakteri pada awalnya berjumlah 1.000. Setiap 20 menit, koloni tersebut membelah diri menjadi dua kali lipat. Berapa jumlah bakteri setelah 2 jam?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Masalah ini adalah **barisan geometri** karena ada perbandingan (rasio) tetap.</p>
+                            <p><strong>Diketahui:</strong> a = 1.000, r = 2. Waktu = 2 jam = 120 menit. <br>Jumlah pembelahan = 120 / 20 = 6 kali. <br>Yang dicari adalah suku setelah 6 kali pembelahan, yaitu suku ke-7 (n=7).</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> $U_7 = ar^{7-1} = 1.000 \cdot 2^6 = 1.000 \cdot 64 = 64.000$.<br>Jadi, jumlah bakteri setelah 2 jam adalah <strong>64.000</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+                
+                <!-- Soal 3 -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">3. Produksi Pabrik</p>
+                    <p>Sebuah pabrik pada bulan pertama memproduksi 8.000 unit barang. Karena permintaan meningkat, produksi setiap bulannya dinaikkan sebanyak 300 unit. Berapa total produksi selama satu tahun pertama?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Masalah ini menanyakan total, sehingga merupakan **deret aritmetika**.</p>
+                            <p><strong>Diketahui:</strong> a = 8.000, b = 300, n = 12 bulan.</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> $S_{12} = \frac{12}{2}(2a + (12-1)b) = 6(2(8.000) + 11(300)) = 6(16.000 + 3.300) = 6(19.300) = 115.800$.<br>Jadi, total produksi selama setahun adalah <strong>115.800 unit</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">4. Bola Memantul</p>
+                    <p>Sebuah bola dijatuhkan dari ketinggian 12 meter dan memantul kembali dengan ketinggian $\frac{2}{3}$ dari tinggi sebelumnya. Berapa total panjang lintasan bola sampai berhenti?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Masalah ini adalah **deret geometri tak hingga**.</p>
+                            <p><strong>Diketahui:</strong> Ketinggian awal (a) = 12, rasio (r) = 2/3.</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> Lintasan turun: $S_{\infty, turun} = \frac{a}{1-r} = \frac{12}{1 - 2/3} = \frac{12}{1/3} = 36$ m.<br> Lintasan naik: $S_{\infty, naik} = \frac{ar}{1-r} = \frac{12 \cdot (2/3)}{1 - 2/3} = \frac{8}{1/3} = 24$ m.<br> Total Lintasan = 36 + 24 = 60 m.<br>Jadi, total lintasan bola adalah <strong>60 meter</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">5. Menabung di Koperasi</p>
+                    <p>Budi menabung di koperasi sebesar Rp5.000.000,00 dengan sistem bunga tunggal 1% per bulan. Berapa total uang Budi setelah 2 tahun?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Bunga tunggal berarti penambahan tetap, ini adalah **barisan aritmetika**.</p>
+                            <p><strong>Diketahui:</strong> Modal awal (a) = 5.000.000. <br>Bunga per bulan (b) = 1% x 5.000.000 = 50.000. <br>Waktu = 2 tahun = 24 bulan. Yang dicari adalah uang setelah 24 bulan, yaitu suku ke-25 (n=25).</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> $U_{25} = a + (25-1)b = 5.000.000 + 24(50.000) = 5.000.000 + 1.200.000 = 6.200.000$.<br>Jadi, total uang Budi adalah <strong>Rp6.200.000,00</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Soal 6 (Baru) -->
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <p class="font-semibold">6. Luas Persegi</p>
+                    <p>Sebuah persegi memiliki sisi 16 cm. Di dalamnya, dibuat persegi kedua dengan menghubungkan titik-titik tengah sisi persegi pertama. Proses ini dilanjutkan terus-menerus. Berapakah jumlah luas seluruh persegi yang terbentuk?</p>
+                    <details class="mt-2">
+                        <summary class="cursor-pointer font-semibold text-blue-600 hover:text-blue-800">Lihat Pembahasan</summary>
+                        <div class="mt-2 p-3 bg-gray-50 rounded-md border border-gray-200">
+                            <p><strong>Analisis:</strong> Luas persegi-persegi ini membentuk **deret geometri tak hingga**.</p>
+                            <p><strong>Diketahui:</strong> Luas persegi pertama (a) = $16 \times 16 = 256$ cm².<br> Sisi persegi kedua ($s_2$) dapat dicari dengan Pythagoras: $s_2^2 = 8^2 + 8^2 = 128$. Jadi, luas persegi kedua adalah 128 cm².<br> Rasio (r) = $\frac{Luas_2}{Luas_1} = \frac{128}{256} = \frac{1}{2}$.</p>
+                            <p class="mt-2"><strong>Jawaban:</strong><br> $S_\infty = \frac{a}{1-r} = \frac{256}{1 - 1/2} = \frac{256}{1/2} = 512$.<br>Jadi, jumlah luas seluruh persegi adalah <strong>512 cm²</strong>.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latihan Interaktif -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-blue-600 border-b-2 border-blue-200 pb-2 mb-4">Latihan Mandiri</h2>
+            
+            <!-- Soal 1 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">1. Dalam suatu gedung pertunjukan, baris paling depan memiliki 20 kursi. Baris di belakangnya selalu bertambah 4 kursi. Berapa banyak kursi pada baris ke-15?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans1" placeholder="Jumlah kursi">
+                    <button class="btn btn-primary" onclick="checkActivity1()">Cek</button>
+                </div>
+                <p id="feed1" class="mt-2 font-semibold"></p>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">2. Ani menabung di bank sebesar Rp5.000.000,00 dengan bunga majemuk 2% per tahun. Berapa total tabungan Ani pada akhir tahun ke-4?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans2" placeholder="Total tabungan (angka saja)">
+                    <button class="btn btn-primary" onclick="checkActivity2()">Cek</button>
+                </div>
+                <p id="feed2" class="mt-2 font-semibold"></p>
+            </div>
+
+            <!-- Soal 3 (Revisi) -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">3. Sebuah perusahaan memproduksi 5.000 unit barang pada tahun pertama. Setiap tahun, produksinya meningkat sebanyak 500 unit. Berapa total barang yang diproduksi selama 5 tahun pertama?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans3" placeholder="Total produksi (unit)">
+                    <button class="btn btn-primary" onclick="checkActivity3()">Cek</button>
+                </div>
+                <p id="feed3" class="mt-2 font-semibold"></p>
+            </div>
+            
+            <!-- Soal 4 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">4. Suatu populasi amuba yang awalnya berjumlah 50, membelah diri menjadi dua setiap 30 menit. Berapa jumlah amuba setelah 3 jam?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans4" placeholder="Jumlah amuba">
+                    <button class="btn btn-primary" onclick="checkActivity4()">Cek</button>
+                </div>
+                <p id="feed4" class="mt-2 font-semibold"></p>
+            </div>
+            
+            <!-- Soal 5 -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                <p class="font-semibold mb-2">5. Seorang pelari berlatih dengan berlari 5 km pada hari pertama. Setiap hari berikutnya, ia menambah jarak larinya sejauh 0.5 km. Berapa total jarak yang telah ia tempuh setelah berlatih selama 10 hari?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans5" placeholder="Total jarak (km)">
+                    <button class="btn btn-primary" onclick="checkActivity5()">Cek</button>
+                </div>
+                <p id="feed5" class="mt-2 font-semibold"></p>
+            </div>
+            
+            <!-- Soal 6 (Baru) -->
+            <div class="mb-6 p-4 border border-gray-200 rounded-lg bg-blue-50">
+                <p class="font-semibold mb-2 text-blue-800">6. Sebuah ayunan di taman berayun. Panjang busur pertama yang dilaluinya adalah 120 cm. Panjang busur berikutnya adalah $\frac{4}{5}$ dari panjang busur sebelumnya. Berapa total jarak yang ditempuh ayunan tersebut sampai berhenti?</p>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="ans6" placeholder="Total jarak (cm)">
+                    <button class="btn btn-primary" onclick="checkActivity6()">Cek</button>
+                </div>
+                <p id="feed6" class="mt-2 font-semibold"></p>
+            </div>
+
+        </section>
+
+        <!-- Refleksi Pembelajaran -->
+        <section class="card">
+            <h2 class="text-2xl font-bold text-blue-600 border-b-2 border-blue-200 pb-2 mb-4">Refleksi Akhir</h2>
+            <p class="mb-4 text-center">Anda telah menyelesaikan latihan. Sekarang, luangkan waktu untuk merefleksikan pembelajaran Anda dengan menekan tombol di bawah.</p>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" onclick="openReflectionForm()">Buka Lembar Refleksi</button>
+                <p class="text-xs mt-2 text-gray-500">Anda akan diarahkan ke Google Form di tab baru.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-gray-500">
+            <p>LKPD Interaktif &copy; 2024. Semangat Belajar!</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script>
+        function showFeedback(elementId, message, isCorrect) {
+            const feedbackEl = document.getElementById(elementId);
+            feedbackEl.textContent = message;
+            feedbackEl.className = isCorrect ? 'mt-2 font-semibold text-green-600' : 'mt-2 font-semibold text-red-600';
+        }
+
+        function checkActivity1() {
+            const ans = document.getElementById('ans1').value;
+            // U15 = 20 + (14)*4 = 20 + 56 = 76
+            if (ans === '76') {
+                showFeedback('feed1', 'Tepat! U₁₅ = 20 + (14 * 4) = 76 kursi.', true);
+            } else {
+                showFeedback('feed1', 'Belum tepat. Ini adalah barisan aritmetika. Gunakan rumus Uₙ.', false);
+            }
+        }
+
+        function checkActivity2() {
+            const ans = document.getElementById('ans2').value;
+            // U5 = 5.000.000 * (1.02)^4 = 5.412.160,8
+            if (ans === '5412161') {
+                showFeedback('feed2', 'Benar sekali! Totalnya adalah Rp5.412.160,8 atau dibulatkan menjadi Rp5.412.161.', true);
+            } else {
+                showFeedback('feed2', 'Kurang tepat. Ini adalah barisan geometri dengan r = 1.02. Cari suku ke-5.', false);
+            }
+        }
+        
+        function checkActivity3() {
+            const ans = document.getElementById('ans3').value;
+            // S5 = 5/2 * (2*5000 + 4*500) = 2.5 * (10000 + 2000) = 30000
+            if (ans === '30000') {
+                showFeedback('feed3', 'Tepat! Ini adalah deret aritmetika. Total produksi adalah 30.000 unit.', true);
+            } else {
+                showFeedback('feed3', 'Belum tepat. Gunakan rumus jumlah deret aritmetika Sₙ.', false);
+            }
+        }
+
+        function checkActivity4() {
+            const ans = document.getElementById('ans4').value;
+            // 3 jam = 180 menit. Pembelahan = 180/30 = 6 kali. Cari U7. U7 = 50 * 2^6 = 3200
+            if (ans === '3200') {
+                showFeedback('feed4', 'Tepat! Terjadi 6 kali pembelahan, jadi kita mencari suku ke-7. Jumlahnya 3200.', true);
+            } else {
+                showFeedback('feed4', 'Hampir benar. Ingat, 3 jam adalah 6 kali pembelahan. Suku yang dicari adalah n=7.', false);
+            }
+        }
+
+        function checkActivity5() {
+            const ans = document.getElementById('ans5').value;
+            // S10 = 10/2 * (2*5 + 9*0.5) = 5 * (10 + 4.5) = 5 * 14.5 = 72.5
+            if (ans === '72.5' || ans === '72,5') {
+                showFeedback('feed5', 'Luar biasa! Total jarak yang ditempuh adalah 72.5 km.', true);
+            } else {
+                showFeedback('feed5', 'Belum tepat. Ini adalah deret aritmetika. Gunakan rumus Sₙ.', false);
+            }
+        }
+
+        function checkActivity6() {
+            const ans = document.getElementById('ans6').value;
+            // S∞ = 120 / (1 - 4/5) = 120 / (1/5) = 600
+            if (ans === '600') {
+                showFeedback('feed6', 'Tepat sekali! Total jaraknya adalah 600 cm.', true);
+            } else {
+                showFeedback('feed6', 'Belum tepat. Ini adalah deret geometri tak hingga. Gunakan rumus S∞ = a / (1-r).', false);
+            }
+        }
+
+        function openReflectionForm() {
+            const googleFormLink = 'https://forms.gle/fhca73PnXUDXcgEa6';
+            window.open(googleFormLink, '_blank');
+        }
+    </script>
+
+</body>
+</html>
